@@ -1,0 +1,27 @@
+name: travel_mate_app
+description: Travel Mate Full Project
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # هذه هي المكتبات التي تسبب لك الأخطاء حالياً
+  provider: ^6.1.1
+  flutter_stripe: ^9.4.0
+  flutter_secure_storage: ^8.0.0
+  intl: ^0.18.1
+  image_picker: ^1.0.4
+  get: ^4.7.3
+  dio: ^5.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true

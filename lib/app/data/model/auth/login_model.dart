@@ -2,33 +2,39 @@
 import 'dart:convert';
 
 class LoginModel {
-  final String email;
+  final String emailOrPhone;
   final String password;
   LoginModel({
-    required this.email,
+    required this.emailOrPhone,
     required this.password,
   });
 
   LoginModel copyWith({
-    String? email,
+    String? emailOrPhone,
     String? password,
   }) {
     return LoginModel(
-      email: email ?? this.email,
+      emailOrPhone: emailOrPhone ?? this.emailOrPhone,
       password: password ?? this.password,
     );
   }
 
   Map<String, dynamic> toMap() {
+    final String normalizedValue = emailOrPhone.trim();
+    final bool looksLikeEmail = normalizedValue.contains('@');
+
     return <String, dynamic>{
-      'email': email,
+      'emailOrPhone': normalizedValue,
+      'email': looksLikeEmail ? normalizedValue : '',
+      'phone_number': looksLikeEmail ? '' : normalizedValue,
+      'phone': looksLikeEmail ? '' : normalizedValue,
       'password': password,
     };
   }
 
   factory LoginModel.fromMap(Map<String, dynamic> map) {
     return LoginModel(
-      email: map['email'] as String,
+      emailOrPhone: (map['emailOrPhone'] ?? map['email'] ?? '').toString(),
       password: map['password'] as String,
     );
   }
@@ -38,17 +44,18 @@ class LoginModel {
   factory LoginModel.fromJson(String source) => LoginModel.fromMap(json.decode(source) as Map<String, dynamic>);
 
   @override
-  String toString() => 'LoginModel(email: $email, password: $password)';
+  String toString() =>
+      'LoginModel(emailOrPhone: $emailOrPhone, password: $password)';
 
   @override
   bool operator ==(covariant LoginModel other) {
     if (identical(this, other)) return true;
   
     return 
-      other.email == email &&
+      other.emailOrPhone == emailOrPhone &&
       other.password == password;
   }
 
   @override
-  int get hashCode => email.hashCode ^ password.hashCode;
+  int get hashCode => emailOrPhone.hashCode ^ password.hashCode;
 }

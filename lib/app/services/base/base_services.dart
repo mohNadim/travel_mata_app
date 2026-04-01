@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:travel_mate_app/app/core/constants.dart';
+import 'package:travel_mate_app/app/core/services/auth_session.dart';
 
 abstract class BaseServices {
   late final Dio dio;
@@ -18,8 +19,9 @@ abstract class BaseServices {
 
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) {
-        if (authToken != null && authToken!.isNotEmpty) {
-          options.headers['Authorization'] = 'Bearer $authToken';
+        final activeToken = authToken ?? AuthSession.token;
+        if (activeToken != null && activeToken.isNotEmpty) {
+          options.headers['Authorization'] = 'Bearer $activeToken';
         }
         return handler.next(options);
       },
@@ -34,8 +36,10 @@ abstract class BaseServices {
   void setAuthToken(String? token) {
     authToken = token;
     if (token != null && token.isNotEmpty) {
+      AuthSession.saveSession(authToken: token, currentUser: AuthSession.user);
       dio.options.headers['Authorization'] = 'Bearer $token';
     } else {
+      AuthSession.clear();
       dio.options.headers.remove('Authorization');
     }
   }

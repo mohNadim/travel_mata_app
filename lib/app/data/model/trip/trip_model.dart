@@ -69,15 +69,17 @@ class TripModel {
 
   factory TripModel.fromMap(Map<String, dynamic> map) {
     return TripModel(
-      id: map['id'] as String,
-      title: map['title'] as String,
-      description: map['description'] as String,
-      price: map['price'] as num,
-      start_date: map['start_date'] as String,
-      end_date: map['end_date'] as String,
-      location: map['location'] as String,
-      transport_type: map['transport_type'] as String,
-      image_url: map['image_url'] as String,
+      id: map['id'].toString(),
+      title: (map['title'] ?? '').toString(),
+      description: (map['description'] ?? '').toString(),
+      price: map['price'] is num
+          ? map['price'] as num
+          : num.tryParse(map['price']?.toString() ?? '') ?? 0,
+      start_date: (map['start_date'] ?? '').toString(),
+      end_date: (map['end_date'] ?? '').toString(),
+      location: (map['location'] ?? '').toString(),
+      transport_type: (map['transport_type'] ?? '').toString(),
+      image_url: (map['image_url'] ?? '').toString(),
       max_seats: map['max_seats'] != null ? map['max_seats'] as num : null,
     );
   }

@@ -12,7 +12,7 @@ class BookingsServices extends BaseServices {
     required List<PassengerModel> passengers,
   }) async {
     final body = {
-      'trip_id': tripId,
+      'tripId': int.tryParse(tripId) ?? tripId,
       'passengers': passengers.map((p) => p.toMap()).toList(),
     };
 
